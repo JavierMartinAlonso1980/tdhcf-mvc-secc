@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite this repository and identify the
+  exact release or commit used. This software implements a conditional
+  reduced model, not an exact five-dimensional cosmological solution
+  or an observational fit.
+type: software
+title: "TDHCF/MVC SECC: Reduced Solver with Causal AdS5 Memory"
+authors:
+  - family-names: "Martín Alonso"
+    given-names: "Javier Manuel"
+    orcid: "https://orcid.org/0009-0007-4051-6414"
+repository-code: "https://github.com/JavierMartinAlonso1980/tdhcf-mvc-secc"
+url: "https://github.com/JavierMartinAlonso1980/tdhcf-mvc-secc"
+abstract: >-
+  Reproducible Python implementation of a conditional homogeneous reduced
+  TDHCF/MVC SECC model with a stationary AdS5 Dirichlet-to-Neumann response,
+  causal memory discretized by backward-Euler convolution quadrature,
+  cosmological diagnostics, and numerical consistency tests. Applying the
+  stationary kernel to an expanding FRW brane is an explicit approximation.
+  The software does not provide an exact moving-brane Einstein-scalar
+  solution, spatial vortex nucleation, ultraviolet completion, or a DESI,
+  supernova, BBN, or CMB likelihood analysis.
+keywords:
+  - TDHCF-MVC
+  - SECC
+  - bulk-brane exchange
+  - AdS5
+  - Dirichlet-to-Neumann operator
+  - causal memory
+  - convolution quadrature
+  - numerical cosmology
+  - reproducible research
+programming-languages:
+  - Python

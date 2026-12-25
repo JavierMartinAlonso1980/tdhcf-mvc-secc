@@ -1,0 +1,13 @@
+{
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "matplotlib": "3.10.3",
+    "pytest": "8.3.5"
+  },
+  "tests": "14 passed",
+  "smoke_command": "python secc_cq.py --steps 80 --out results/smoke",
+  "smoke_exit_code": 0,
+  "scope": "Local execution only; GitHub workflow not run yet."
+}

@@ -1,0 +1,44 @@
+name: Numerical checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numerical-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    env:
+      MPLBACKEND: Agg
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Record environment
+        run: python -m pip freeze
+      - name: Run numerical tests
+        run: python -m pytest
+      - name: Run smoke demonstration
+        if: matrix.python-version == '3.12'
+        run: python secc_cq.py --steps 80 --out results/smoke
+      - name: Upload demonstration outputs
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: secc-smoke-python312
+          path: results/smoke/
+          if-no-files-found: error
